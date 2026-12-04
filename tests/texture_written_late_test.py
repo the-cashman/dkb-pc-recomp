@@ -91,6 +91,8 @@ static int storage_rewritten(const Tex *e, uint32_t since, uint32_t *now) {
 typedef struct PoolRec PoolRec;
 // No pass end is held back (vk_exec.c par_defer): the texture cache's barrier never waits.
 int vk_exec_held_pending(void) { return 0; }
+volatile int vk_fe_tail;   // DKB_FENCE_EARLY: no split submission here
+void vk_fe_dirty(int why) { (void)why; abort(); }
 void vk_exec_held_wait(void) {}
 void plat_yield(void) {}
 '''
